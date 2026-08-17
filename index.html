@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SpeakMa3Yousef - مدرب محادثة اللغة الإنجليزية. أساعدك تتكلم إنجليزي بثقة وطلاقة من خلال جلسات تفاعلية مخصصة لمستواك.">
+  <title>SpeakMa3Yousef | مدرب محادثة اللغة الإنجليزية</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       DESIGN SYSTEM & VARIABLES
+       ========================================== */
+    :root {
+      --primary-blue: #15522e; /* Deep Forest Green */
+      --primary-purple: #5cb860; /* Medium fresh green */
+      --accent-aqua: #2db360; /* Vibrant green accent */
+      --bg-dark: #092215; /* Sleek dark forest green */
+      --bg-light: #edf7ed; /* Soft light green-white matching the picture */
+      --text-dark: #1b3022; /* Dark green-slate text */
+      --text-light: #f8fafc;
+      --text-muted: #506e5a; /* Sage green muted text */
+      --card-bg-light: #ffffff;
+      --card-bg-dark: rgba(21, 82, 46, 0.06);
+      --glass-bg: rgba(255, 255, 255, 0.85); /* Light glassmorphism */
+      --glass-border: rgba(21, 82, 46, 0.08);
+      
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Poppins', sans-serif;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.2s ease;
+    }
+
+    /* ==========================================
+       BASE & RESET
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      direction: rtl;
+      text-align: right;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-fast);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Section Global Styles */
+    section {
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+      color: var(--primary-blue);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+      border-radius: 2px;
+    }
+
+    /* Scroll Animation Base classes */
+    .fade-in-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-in-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Delay helpers */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    /* ==========================================
+       HEADER & NAVIGATION
+       ========================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 16px 24px;
+      transition: var(--transition-smooth);
+    }
+
+    .header.scrolled {
+      padding: 10px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-text {
+      font-family: var(--font-en);
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(21, 82, 46, 0.2);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-aqua);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover {
+      color: var(--accent-aqua);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile Hamburger Menu */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 30px;
+      height: 20px;
+      position: relative;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 2.5px;
+      background-color: var(--primary-blue);
+      border-radius: 2px;
+      position: absolute;
+      transition: var(--transition-smooth);
+    }
+
+    .hamburger span:nth-child(1) { top: 0; }
+    .hamburger span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+    .hamburger span:nth-child(3) { bottom: 0; }
+
+    /* Open state for hamburger */
+    .hamburger.active span:nth-child(1) {
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      bottom: 50%;
+      transform: translateY(50%) rotate(-45deg);
+    }
+
+    /* ==========================================
+       SECTION 1 – HERO / ABOUT
+       ========================================== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #f0f7f1 0%, #8fd991 100%);
+      display: flex;
+      align-items: center;
+      padding-top: 140px;
+      padding-bottom: 80px;
+      color: var(--text-dark);
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 80% 20%, rgba(92, 184, 96, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(46, 125, 50, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-content {
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(46, 125, 50, 0.1);
+      border: 1px solid rgba(46, 125, 50, 0.2);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--primary-blue);
+    }
+
+    .hero-title {
+      font-family: var(--font-en);
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--primary-blue) 40%, var(--primary-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .hero-bio {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--primary-purple), #43a047);
+      color: white;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(21, 82, 46, 0.25);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--accent-aqua), var(--primary-purple));
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.4s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(21, 82, 46, 0.45);
+    }
+
+    .cta-button:hover::before {
+      opacity: 1;
+    }
+
+    .cta-button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Hero Image Area */
+    .hero-image-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .profile-glow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      max-width: 400px;
+      max-height: 400px;
+      background: linear-gradient(135deg, var(--primary-purple), var(--accent-aqua));
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.35;
+      z-index: -1;
+      animation: pulseGlow 8s infinite alternate;
+    }
+
+    .profile-frame {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(135deg, var(--primary-purple), var(--accent-aqua));
+      box-shadow: 0 20px 50px rgba(21, 82, 46, 0.25);
+      animation: floatImage 6s ease-in-out infinite;
+    }
+
+    .profile-image {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--bg-light);
+      background-color: #e2f2e5;
+    }
+
+    /* Floating Pill Badges */
+    .floating-pill {
+      position: absolute;
+      background: rgba(9, 34, 21, 0.9);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(8px);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      animation: floatImage 5s ease-in-out infinite alternate;
+    }
+
+    .pill-1 {
+      top: 15%;
+      right: -20px;
+      animation-delay: 0.5s;
+    }
+
+    .pill-2 {
+      bottom: 20%;
+      left: -20px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes floatImage {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-15px); }
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.9); opacity: 0.3; }
+      100% { transform: scale(1.1); opacity: 0.45; }
+    }
+
+    /* ==========================================
+       SECTION 2 – HOW TO SUBSCRIBE
+       ========================================== */
+    #subscribe {
+      background-color: var(--bg-light);
+    }
+
+    .subscribe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 20px;
+      margin-bottom: 50px;
+    }
+
+    .subscribe-card {
+      background: var(--card-bg-light);
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      transition: var(--transition-smooth);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .subscribe-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(21, 82, 46, 0.08);
+      border-color: rgba(92, 184, 96, 0.25);
+    }
+
+    .subscribe-icon-wrapper {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .subscribe-card:hover .subscribe-icon-wrapper {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Card Specific Colors */
+    .card-whatsapp .subscribe-icon-wrapper {
+      background: rgba(37, 211, 102, 0.1);
+      color: #25d366;
+    }
+    .card-instagram .subscribe-icon-wrapper {
+      background: rgba(225, 48, 108, 0.1);
+      color: #e1306c;
+    }
+    .card-platform .subscribe-icon-wrapper {
+      background: rgba(46, 125, 50, 0.1);
+      color: var(--primary-blue);
+    }
+
+    .subscribe-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 16px;
+    }
+
+    .subscribe-card p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 32px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .card-button {
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .card-whatsapp .card-button {
+      background-color: #25d366;
+      color: white;
+    }
+    .card-whatsapp .card-button:hover {
+      background-color: #20ba59;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .card-instagram .card-button {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: white;
+    }
+    .card-instagram .card-button:hover {
+      box-shadow: 0 6px 20px rgba(220, 39, 67, 0.3);
+      filter: brightness(1.05);
+    }
+
+    .card-platform .card-button {
+      background-color: var(--primary-purple);
+      color: white;
+    }
+    .card-platform .card-button:hover {
+      background-color: #43a047;
+      box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);
+    }
+
+    /* Pricing Hint Badge */
+    .pricing-hint-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .pricing-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(21, 82, 46, 0.05);
+      border: 1px dashed rgba(21, 82, 46, 0.2);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    /* ==========================================
+       SECTION 3 – STUDENTS COUNTER
+       ========================================== */
+    #counter {
+      background: linear-gradient(135deg, #092215, #113822);
+      color: var(--text-light);
+      position: relative;
+    }
+
+    #counter::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-image: radial-gradient(circle at 50% 50%, rgba(92, 184, 96, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      padding: 40px 24px;
+      border-radius: 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-aqua), var(--primary-purple));
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
+    }
+
+    .stat-number-wrapper {
+      font-family: var(--font-en);
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--accent-aqua);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ==========================================
+       SECTION 4 – TESTIMONIALS
+       ========================================== */
+    #testimonials {
+      background-color: var(--bg-light);
+    }
+
+    .testimonials-slider-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+      padding: 10px 0 30px;
+    }
+
+    .testimonials-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+    }
+
+    .testimonial-slide {
+      min-width: 100%;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+
+    .testimonial-card {
+      background: var(--card-bg-light);
+      border-radius: 24px;
+      padding: 48px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      text-align: center;
+      position: relative;
+    }
+
+    /* Testimonial Quote Icon decoration */
+    .testimonial-card::after {
+      content: '”';
+      position: absolute;
+      top: 10px;
+      right: 40px;
+      font-size: 8rem;
+      font-family: var(--font-en);
+      color: rgba(46, 125, 50, 0.08);
+      line-height: 1;
+    }
+
+    .stars-container {
+      color: #ffb703;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .feedback-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .student-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-placeholder {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 15px rgba(21, 82, 46, 0.25);
+    }
+
+    .avatar-colors-2 { background: linear-gradient(135deg, #e1306c, #ff7a00); }
+    .avatar-colors-3 { background: linear-gradient(135deg, #00b4db, #0083b0); }
+    .avatar-colors-4 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+    .student-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    /* Dots Navigation */
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(21, 82, 46, 0.15);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .dot.active {
+      background-color: var(--primary-purple);
+      transform: scale(1.3);
+      width: 24px;
+      border-radius: 6px;
+    }
+
+    /* ==========================================
+       FOOTER
+       ========================================== */
+    .footer {
+      background-color: #07170e;
+      color: var(--text-light);
+      padding: 60px 24px 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .footer-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-logo-text {
+      font-family: var(--font-en);
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, var(--accent-aqua));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-subtitle {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 400;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-icon {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.2rem;
+      transition: var(--transition-smooth);
+    }
+
+    .social-icon:hover {
+      background-color: var(--primary-purple);
+      color: white;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(21, 82, 46, 0.3);
+      border-color: transparent;
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.4);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      width: 100%;
+      padding-top: 24px;
+      text-align: center;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 45px;
+      height: 45px;
+      background-color: var(--primary-purple);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(21, 82, 46, 0.3);
+      z-index: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(21, 82, 46, 0.5);
+    }
+
+    /* ==========================================
+       SECTION: PRICING PLANS (باقات الاشتراك)
+       ========================================== */
+    #pricing {
+      background-color: #ffffff;
+    }
+
+    .section-subtitle-text {
+      text-align: center;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-top: -35px;
+      margin-bottom: 50px;
+      font-weight: 600;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+
+    .pricing-card {
+      background: var(--bg-light);
+      border-radius: 24px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(21, 82, 46, 0.03);
+      border: 1px solid rgba(21, 82, 46, 0.05);
+      transition: var(--transition-smooth);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(21, 82, 46, 0.08);
+      border-color: rgba(92, 184, 96, 0.25);
+    }
+
+    .pricing-card-featured {
+      background: #ffffff;
+      border: 2px solid var(--primary-blue);
+      transform: scale(1.03);
+      box-shadow: 0 15px 35px rgba(21, 82, 46, 0.08);
+      z-index: 5;
+    }
+
+    .pricing-card-featured:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 25px 45px rgba(21, 82, 46, 0.12);
+      border-color: var(--primary-blue);
+    }
+
+    .popular-ribbon {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(135deg, var(--accent-aqua), var(--primary-blue));
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px rgba(21, 82, 46, 0.2);
+    }
+
+    .pricing-badge-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .pricing-card-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+
+    .pricing-card-hours {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .pricing-divider {
+      width: 100%;
+      height: 1px;
+      background-color: rgba(21, 82, 46, 0.08);
+      margin: 16px 0;
+    }
+
+    .pricing-price-wrapper {
+      margin: 8px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pricing-amount {
+      font-family: var(--font-en);
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      line-height: 1;
+    }
+
+    .pricing-currency {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .pricing-features {
+      list-style: none;
+      width: 100%;
+      text-align: right;
+      margin-bottom: 32px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 10px;
+    }
+
+    .pricing-features li {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li span {
+      font-size: 1rem;
+    }
+
+    .pricing-button {
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      transition: var(--transition-smooth);
+      background-color: rgba(21, 82, 46, 0.08);
+      color: var(--primary-blue);
+      border: 1px solid rgba(21, 82, 46, 0.1);
+    }
+
+    .pricing-button:hover {
+      background-color: var(--primary-blue);
+      color: white;
+      box-shadow: 0 6px 15px rgba(21, 82, 46, 0.25);
+    }
+
+    .featured-button {
+      background-color: var(--primary-blue);
+      color: white;
+      border: none;
+    }
+
+    .featured-button:hover {
+      background-color: var(--primary-purple);
+      box-shadow: 0 6px 20px rgba(92, 184, 96, 0.3);
+    }
+
+    @media (max-width: 968px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .pricing-card-featured {
+        transform: none;
+      }
+      
+      .pricing-card-featured:hover {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN (MOBILE-FIRST)
+       ========================================== */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+      .hero-subtitle {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (max-width: 968px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+      .hero-bio {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-image-container {
+        order: -1; /* Image on top on mobile layout */
+      }
+      .subscribe-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 450px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 80px 16px;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      /* Navbar Mobile view */
+      .hamburger {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -100%; /* Hidden on left side */
+        width: 75%;
+        max-width: 320px;
+        background: var(--bg-light);
+        flex-direction: column;
+        justify-content: center;
+        gap: 40px;
+        padding: 40px;
+        z-index: 1050;
+        transition: var(--transition-smooth);
+        box-shadow: 10px 0 35px rgba(21, 82, 46, 0.15);
+        border-right: 1px solid var(--glass-border);
+      }
+
+      .nav-menu.active {
+        left: 0; /* slide in from left side */
+      }
+
+      /* Menu Overlay mask */
+      .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1009;
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition-smooth);
+      }
+
+      .menu-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-link {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2.3rem;
+      }
+      .hero-subtitle {
+        font-size: 1.15rem;
+      }
+      .profile-frame {
+        width: 250px;
+        height: 250px;
+      }
+      .pill-1 {
+        right: -10px;
+      }
+      .pill-2 {
+        left: -10px;
+      }
+      .counter-grid {
+        grid-template-columns: 1fr;
+      }
+      .testimonial-card {
+        padding: 30px 20px;
+      }
+      .feedback-text {
+        font-size: 1.05rem;
+      }
+      .footer {
+        padding: 50px 16px 20px;
+      }
+    }
+
+    /* ==========================================
+       SECTION: WHY CHOOSE US (ما الذي يميزنا)
+       ========================================== */
+    #why-us {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .why-us-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .why-us-card {
+      background: var(--bg-light);
+      border: 1px solid rgba(21, 82, 46, 0.05);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: var(--transition-smooth);
+    }
+
+    .why-us-card:hover {
+      transform: translateY(-8px);
+      background: #ffffff;
+      border-color: rgba(92, 184, 96, 0.25);
+      box-shadow: 0 15px 35px rgba(21, 82, 46, 0.08);
+    }
+
+    .why-us-icon-wrapper {
+      width: 60px;
+      height: 60px;
+      background: rgba(92, 184, 96, 0.12);
+      color: var(--primary-blue);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .why-us-card:hover .why-us-icon-wrapper {
+      transform: scale(1.1) rotate(5deg);
+      background: var(--primary-blue);
+      color: white;
+    }
+
+    .why-us-info h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 10px;
+    }
+
+    .why-us-info p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 968px) {
+      .why-us-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .why-us-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    /* ==========================================
+       SECTION: BOOK DETAILS (كتاب كنز المحادثة)
+       ========================================== */
+    #book {
+      background: linear-gradient(135deg, var(--bg-light) 0%, #ffffff 100%);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* Book Gallery / Visuals */
+    .book-visuals {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .book-display-container {
+      perspective: 1000px; /* Enable 3D perspective */
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 536 / 838;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .book-3d {
+      position: relative;
+      width: 240px;
+      height: 375px;
+      transform-style: preserve-3d;
+      transform: rotateY(-15deg) rotateX(10deg);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -15px 20px 30px rgba(0, 0, 0, 0.2), 
+                  inset 4px 0 10px rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+
+    .book-3d:hover {
+      transform: rotateY(-5deg) rotateX(5deg) translateY(-10px);
+      box-shadow: -20px 30px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 3D Parts */
+    .book-cover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #092215, #15522e);
+      border-radius: 4px 12px 12px 4px;
+      overflow: hidden;
+      z-index: 2;
+      transform: translateZ(10px);
+      border-left: 3px solid rgba(255, 255, 255, 0.1);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      color: white;
+    }
+
+    /* Spine/Thickness of the book */
+    .book-spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 100%;
+      background: linear-gradient(to right, #092215, #113822);
+      transform: rotateY(-90deg) translateZ(10px);
+      transform-origin: left;
+      z-index: 1;
+    }
+
+    /* Back of the book */
+    .book-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #092215;
+      border-radius: 12px 4px 4px 12px;
+      transform: rotateY(180deg) translateZ(10px);
+      z-index: 0;
+    }
+
+    /* Pages edge effect */
+    .book-pages {
+      position: absolute;
+      top: 3px;
+      left: 17px;
+      width: calc(100% - 15px);
+      height: calc(100% - 6px);
+      background: #fbfaf5;
+      border-right: 5px solid #eae5d8;
+      box-shadow: inset -3px 0 5px rgba(0, 0, 0, 0.08);
+      transform: translateZ(5px);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Content of Placeholder Cover */
+    .cover-placeholder-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .cover-badge {
+      background: rgba(46, 125, 50, 0.2);
+      border: 1px solid var(--accent-aqua);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-aqua);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cover-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-top: 15px;
+      color: #ffffff;
+      background: linear-gradient(to bottom, #ffffff, #eaeaea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-subtitle {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 5px;
+    }
+
+    .cover-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: auto;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Gallery Thumbnails */
+    .book-gallery {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .gallery-thumb {
+      width: 64px;
+      height: 80px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      overflow: hidden;
+      transition: var(--transition-fast);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      background: #eaeaea;
+      position: relative;
+    }
+
+    .gallery-thumb.active {
+      border-color: var(--primary-blue);
+      box-shadow: 0 6px 12px rgba(21, 82, 46, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Thumbnail Inner Design for Placeholders */
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: white;
+      padding: 4px;
+      text-align: center;
+    }
+
+    .thumb-1 {
+      background: linear-gradient(135deg, #092215, #15522e);
+    }
+
+    .thumb-2 {
+      background: linear-gradient(135deg, #2c7247, #5cb860);
+    }
+
+    .thumb-3 {
+      background: linear-gradient(135deg, #184e31, #2db360);
+    }
+
+    /* Left Column (Book details) */
+    .book-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .book-tag {
+      align-self: flex-start;
+      background: rgba(21, 82, 46, 0.08);
+      border: 1px solid rgba(21, 82, 46, 0.15);
+      color: var(--primary-blue);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .book-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      line-height: 1.25;
+    }
+
+    .book-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* Book features list/grid */
+    .book-features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 10px 0;
+    }
+
+    .book-feature-card {
+      background: #ffffff;
+      border: 1px solid rgba(21, 82, 46, 0.06);
+      padding: 16px;
+      border-radius: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: var(--transition-smooth);
+    }
+
+    .book-feature-card:hover {
+      border-color: rgba(92, 184, 96, 0.2);
+      box-shadow: 0 8px 20px rgba(21, 82, 46, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon-box {
+      width: 40px;
+      height: 40px;
+      background: rgba(92, 184, 96, 0.1);
+      color: var(--primary-blue);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text-box h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 4px;
+    }
+
+    .feature-text-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Book pricing & CTA */
+    .book-purchase-box {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 15px;
+      padding: 20px;
+      background: rgba(21, 82, 46, 0.04);
+      border-radius: 20px;
+      border: 1px solid rgba(21, 82, 46, 0.06);
+    }
+
+    .book-price-tag {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-price-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .book-price-value-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .book-original-price {
+      font-size: 1.1rem;
+      color: #999;
+      text-decoration: line-through;
+      font-family: var(--font-en);
+    }
+
+    .book-price-value {
+      font-family: var(--font-en);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      line-height: 1;
+    }
+
+    .book-price-unit {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .book-cta-btn {
+      flex-grow: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--primary-blue), #1e5e3b);
+      color: white;
+      padding: 16px 28px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(21, 82, 46, 0.2);
+      transition: var(--transition-smooth);
+    }
+
+    .book-cta-btn:hover {
+      background: linear-gradient(135deg, var(--primary-purple), var(--accent-aqua));
+      box-shadow: 0 10px 25px rgba(92, 184, 96, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .book-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: -5px;
+    }
+
+    @media (max-width: 968px) {
+      .book-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .book-info {
+        text-align: center;
+      }
+      .book-tag {
+        align-self: center;
+      }
+      .book-purchase-box {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+      .book-price-value-box {
+        justify-content: center;
+      }
+      .book-cta-btn {
+        width: 100%;
+      }
+      .book-note {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .book-features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION
+       ========================================== */ -->
+  <header class="header" id="header">
+    <div class="header-container">
+      <a href="#hero" class="logo-container" id="logoLink">
+        <img src="logo.png" alt="SpeakMa3Yousef Logo" class="logo-img">
+        <span class="logo-text">SpeakMa3Yousef</span>
+      </a>
+
+      <!-- Desktop & Mobile navigation menu -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="#hero" class="nav-link">من أنا</a>
+        <a href="#why-us" class="nav-link">ما يميزنا</a>
+        <a href="#subscribe" class="nav-link">طرق الاشتراك</a>
+        <a href="#book" class="nav-link">كتاب المحادثة</a>
+        <a href="#pricing" class="nav-link">الأسعار</a>
+        <a href="#counter" class="nav-link">مجتمعنا</a>
+        <a href="#testimonials" class="nav-link">آراء الطلاب</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       SECTION 1 – HERO / ABOUT
+       ========================================== */ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- Text Column -->
+        <div class="hero-content fade-in-on-scroll">
+          <div class="hero-badge">
+            <span>🗣️</span>
+            <span>تعلّم الإنجليزية بذكاء</span>
+          </div>
+          <h1 class="hero-title">SpeakMa3Yousef</h1>
+          <h2 class="hero-subtitle">English Conversation Coach | مدرب محادثة اللغة الإنجليزية</h2>
+          <p class="hero-bio">
+            مرحباً! أنا يوسف، مدرب محادثة اللغة الإنجليزية. أساعدك تتكلم إنجليزي بثقة وطلاقة من خلال جلسات تفاعلية مخصصة لمستواك.
+          </p>
+          <a href="#subscribe" class="cta-button">
+            <span>ابدأ رحلتك الآن</span>
+            <!-- Inline arrow SVG to preserve layout direction context -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Image Column -->
+        <div class="hero-image-container fade-in-on-scroll delay-200">
+          <div class="profile-glow"></div>
+          <div class="profile-frame">
+            <img src="yousef_profile.png" alt="Yousef English Conversation Coach" class="profile-image">
+          </div>
+          <!-- Floating Pill Badges -->
+          <div class="floating-pill pill-1">
+            <span>🤝</span>
+            <span>جلسات 1-على-1 تفاعلية</span>
+          </div>
+          <div class="floating-pill pill-2">
+            <span>🚀</span>
+            <span>تحدّث بثقة وطلاقة</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION: WHY CHOOSE US (ما الذي يميزنا)
+       ========================================== */ -->
+  <section id="why-us">
+    <div class="container">
+      <h2 class="section-title fade-in-on-scroll">ما الذي يميزنا؟</h2>
+      <p class="section-subtitle-text fade-in-on-scroll" style="max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.8;">
+        على عكس الدورات التقليدية والمناهج الجاهزة المكررة، نحن نؤمن بأن كل طالب فريد من نوعه. لذلك، يحصل كل طالب لدينا على خطة تعليمية مخصصة بالكامل تصاغ خصيصاً لتناسب مستواه الحالي، أهدافه الشخصية، وسرعته الخاصة في التعلم؛ فلا يوجد طالبان يتبعان المسار نفسه!
+      </p>
+
+      <div class="why-us-grid">
+        
+        <!-- Card 1: Personalized Plan -->
+        <div class="why-us-card fade-in-on-scroll">
+          <div class="why-us-icon-wrapper">
+            <span>🗺️</span>
+          </div>
+          <div class="why-us-info">
+            <h3>خطة تعليمية مخصصة</h3>
+            <p>نقوم ببناء خطتك الدراسية بشكل فردي بناءً على مستواك الفعلي وأهدافك الخاصة، بدلاً من فرض منهج واحد معلب ومكرر على الجميع.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: 1-on-1 Live Sessions -->
+        <div class="why-us-card fade-in-on-scroll delay-100">
+          <div class="why-us-icon-wrapper">
+            <span>🗣️</span>
+          </div>
+          <div class="why-us-info">
+            <h3>جلسات مباشرة فردية (1-على-1)</h3>
+            <p>ممارسة محادثة حقيقية وتفاعلية في الوقت الفعلي مع توجيه وتصحيح مباشر، بعيداً عن الفيديوهات المسجلة والمملة.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Continuous Progress Tracking -->
+        <div class="why-us-card fade-in-on-scroll delay-200">
+          <div class="why-us-icon-wrapper">
+            <span>📈</span>
+          </div>
+          <div class="why-us-info">
+            <h3>تتبع مستمر وتطوير مرن</h3>
+            <p>خطتك الدراسية ليست جامدة؛ فهي تتكيف وتتطور باستمرار لتواكب سرعة تحسن مستواك اللغوي وتلبية احتياجاتك الجديدة.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Focus on Real Communication -->
+        <div class="why-us-card fade-in-on-scroll delay-300">
+          <div class="why-us-icon-wrapper">
+            <span>🤝</span>
+          </div>
+          <div class="why-us-info">
+            <h3>التركيز على التواصل الحقيقي</h3>
+            <p>نهتم ببناء الثقة وتطوير مهارات التحدث والتواصل الفعلي المستخدم في الحياة اليومية والعمل، بدلاً من التركيز على حفظ قواعد جافة.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 2 – HOW TO SUBSCRIBE
+       ========================================== */ -->
+  <section id="subscribe">
+    <div class="container">
+      <h2 class="section-title fade-in-on-scroll">كيف تشترك؟</h2>
+      
+      <div class="subscribe-grid">
+        
+        <!-- WhatsApp Card -->
+        <div class="subscribe-card card-whatsapp fade-in-on-scroll">
+          <div class="subscribe-icon-wrapper">
+            <!-- Custom WhatsApp SVG -->
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.704 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
+          <h3>واتساب | WhatsApp</h3>
+          <p>تواصل معنا مباشرة عبر واتساب للحصول على استشارة وتفاصيل الدفع والاشتراك السريع.</p>
+          <a href="https://wa.me/962793093010" target="_blank" rel="noopener noreferrer" class="card-button">
+            <span>تواصل عبر واتساب</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Instagram Card -->
+        <div class="subscribe-card card-instagram fade-in-on-scroll delay-100">
+          <div class="subscribe-icon-wrapper">
+            <!-- Custom Instagram SVG -->
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <h3>انستغرام | Instagram</h3>
+          <p>تابعنا على انستغرام لمشاهدة الفيديوهات التعليمية اليومية والتواصل معنا عبر الرسائل الخاصة.</p>
+          <a href="https://www.instagram.com/speakma3yousef?igsh=MmRqMnJhdXp2cXU4" target="_blank" rel="noopener noreferrer" class="card-button">
+            <span>تابعنا على انستغرام</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Platform Card -->
+        <div class="subscribe-card card-platform fade-in-on-scroll delay-200">
+          <div class="subscribe-icon-wrapper">
+            <!-- Custom Graduation Cap SVG -->
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+            </svg>
+          </div>
+          <h3>المنصة | Online Platform</h3>
+          <p>سجّل بياناتك مباشرة عبر المنصة وسيقوم فريق العمل بالتواصل معك لتحديد موعد جلسة تحديد المستوى.</p>
+          <a href="#subscribe" class="card-button" id="openRegister">
+            <span>سجّل مباشرة الآن</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Pricing Hint -->
+      <div class="pricing-hint-container fade-in-on-scroll">
+        <div class="pricing-hint">
+          <span>💡</span>
+          <span>خطط مرنة تناسب جميع المستويات</span>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION: BOOK DETAILS (كتاب كنز المحادثة)
+       ========================================== */ -->
+  <section id="book" class="fade-in-on-scroll">
+    <div class="container">
+      <h2 class="section-title">كتاب كنز المحادثة</h2>
+      
+      <div class="book-grid">
+        <!-- Visuals Column -->
+        <div class="book-visuals">
+          <div class="book-display-container">
+            <div class="book-3d">
+              <div class="book-spine"></div>
+              <div class="book-pages"></div>
+              <div class="book-cover" id="mainBookCover">
+                <img id="bookCoverImg" src="" alt="كتاب كنز المحادثة" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 4px 12px 12px 4px; z-index: 3;">
+                <div class="cover-placeholder-content" id="bookCoverPlaceholder">
+                  <div class="cover-badge">English Book</div>
+                  <h3 class="cover-title">كنز المحادثة</h3>
+                  <p class="cover-subtitle">دليل ممارسة الحوار والطلاقة</p>
+                  <div style="font-size: 0.75rem; opacity: 0.8; font-weight: 600;">SpeakMa3Yousef</div>
+                  <div class="cover-logo">🗣️</div>
+                </div>
+              </div>
+              <div class="book-back"></div>
+            </div>
+          </div>
+          
+          <!-- Image Gallery / Slots -->
+          <div class="book-gallery">
+            <div class="gallery-thumb active" data-type="cover" data-image="cover.png" title="عرض الغلاف">
+              <img src="cover.png" alt="غلاف الكتاب">
+            </div>
+            <div class="gallery-thumb" data-type="inside1" data-image="inside1.png" title="عرض الفهرس">
+              <img src="inside1.png" alt="نصائح الكتاب">
+            </div>
+            <div class="gallery-thumb" data-type="inside2" data-image="inside2.png" title="عرض عينة">
+              <img src="inside2.png" alt="عينة من الكتاب">
+            </div>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">💡 انقر على الصور المصغرة لاستكشاف الكتاب</span>
+        </div>
+
+        <!-- Info Column -->
+        <div class="book-info">
+          <div class="book-tag">
+            <span>📘</span>
+            <span>كتاب الكتروني جديد</span>
+          </div>
+          
+          <h3 class="book-title">كتاب كنز المحادثة بين يديك!</h3>
+          
+          <p class="book-desc">
+            هل تبحث عن الطريقة الأسهل لتطوير مهارتك في التحدث باللغة الإنجليزية؟ هذا الكتاب صُمم خصيصاً لمساعدتك على ممارسة الحوارات والمحادثات اليومية والمهنية بكل ثقة وطلاقة، وتجاوز حاجز الخوف من التحدث.
+          </p>
+
+          <!-- Book Features Grid -->
+          <div class="book-features-grid">
+            <!-- Feature 1 -->
+            <div class="book-feature-card">
+              <div class="feature-icon-box">💬</div>
+              <div class="feature-text-box">
+                <h4>4000 جملة واقعية</h4>
+                <p>محادثات وجمل مستوحاة من واقع الحياة اليومية لتطبيق فوري في يومك.</p>
+              </div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="book-feature-card">
+              <div class="feature-icon-box">📚</div>
+              <div class="feature-text-box">
+                <h4>400 موضوع متنوع</h4>
+                <p>تغطية كاملة لمختلف مجالات الحياة (السفر، العمل، الحياة الاجتماعية، وغيرها).</p>
+              </div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="book-feature-card">
+              <div class="feature-icon-box">🌟</div>
+              <div class="feature-text-box">
+                <h4>هيكل كتابة مبسط</h4>
+                <p>تنظيم مرن وسلس يسهل على المتعلم التطور خطوة بخطوة دون تعقيد.</p>
+              </div>
+            </div>
+            
+            <!-- Feature 4 -->
+            <div class="book-feature-card">
+              <div class="feature-icon-box">🎯</div>
+              <div class="feature-text-box">
+                <h4>مناسب للمبتدئين</h4>
+                <p>يركز بالكامل على المفردات والتعبيرات الأكثر استخداماً وتجنب الحشو.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Purchase and Pricing Box -->
+          <div class="book-purchase-box">
+            <div class="book-price-tag">
+              <span class="book-price-label">السعر الحالي للكتاب</span>
+              <div class="book-price-value-box">
+                <span class="book-original-price">15 JOD</span>
+                <span class="book-price-value">10</span>
+                <span class="book-price-unit">دنانير أردنية</span>
+              </div>
+            </div>
+            
+            <a href="https://wa.me/962793093010?text=مرحباً%20يوسف%2C%20أريد%20طلب%20كتاب%20كنز%20المحادثة" target="_blank" rel="noopener noreferrer" class="book-cta-btn">
+              <span>اطلب نسختك الآن</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+          
+        
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION: PRICING PLANS (باقات الاشتراك)
+       ========================================== */ -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title fade-in-on-scroll">باقات الاشتراك</h2>
+      <p class="section-subtitle-text fade-in-on-scroll">اختر الباقة التي تناسب مستواك وهدفك</p>
+
+      <div class="pricing-grid">
+        <!-- Card 1: Basic -->
+        <div class="pricing-card fade-in-on-scroll">
+          <div class="pricing-badge-icon">🎯</div>
+          <h3 class="pricing-card-title">الباقة الأساسية</h3>
+          <p class="pricing-card-hours">10 ساعات محادثة فردية (1 on 1)</p>
+          <div class="pricing-divider"></div>
+          <div class="pricing-price-wrapper">
+            <span class="pricing-amount">35</span>
+            <span class="pricing-currency">دينار أردني</span>
+          </div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li><span>✅</span> 10 ساعات محادثة خاصة </li>
+            <li><span>✅</span> تقييم مستوى مبدئي</li>
+            <li><span>✅</span> متابعة شخصية</li>
+          </ul>
+          <a href="https://wa.me/962793093010?text=أريد%20الاشتراك%20في%20الباقة%20الأساسية" target="_blank" rel="noopener noreferrer" class="pricing-button">اشترك الآن</a>
+        </div>
+
+        <!-- Card 2: Medium (Popular) -->
+        <div class="pricing-card pricing-card-featured fade-in-on-scroll delay-100">
+          <div class="popular-ribbon">الأكثر طلباً ⭐</div>
+          <div class="pricing-badge-icon">🔥</div>
+          <h3 class="pricing-card-title">الباقة المتوسطة</h3>
+          <p class="pricing-card-hours">15 ساعة محادثة فردية </p>
+          <div class="pricing-divider"></div>
+          <div class="pricing-price-wrapper">
+            <span class="pricing-amount">48</span>
+            <span class="pricing-currency">دينار أردني</span>
+          </div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li><span>✅</span> 15 ساعة محادثة خاصة </li>
+            <li><span>✅</span> تقييم مستوى مستمر</li>
+            <li><span>✅</span> متابعة شخصية مكثفة</li>
+            <li><span>✅</span> خصم خاص عند التجديد</li>
+          </ul>
+          <a href="https://wa.me/962793093010?text=أريد%20الاشتراك%20في%20الباقة%20المتوسطة" target="_blank" rel="noopener noreferrer" class="pricing-button featured-button">اشترك الآن</a>
+        </div>
+
+        <!-- Card 3: Premium -->
+        <div class="pricing-card fade-in-on-scroll delay-200">
+          <div class="pricing-badge-icon">👑</div>
+          <h3 class="pricing-card-title">الباقة الشاملة</h3>
+          <p class="pricing-card-hours">20 ساعة محادثة فردية </p>
+          <div class="pricing-divider"></div>
+          <div class="pricing-price-wrapper">
+            <span class="pricing-amount">70</span>
+            <span class="pricing-currency">دينار أردني</span>
+          </div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li><span>✅</span> 20 ساعة محادثة خاصة </li>
+            <li><span>✅</span> كتاب المحادثة مجاناً 📘</li>
+            <li><span>✅</span> متابعة شخصية كاملة</li>
+            <li><span>✅</span>خصم خاص عند التجديد</li>
+          </ul>
+          <a href="https://wa.me/962793093010?text=أريد%20الاشتراك%20في%20الباقة%20الشاملة" target="_blank" rel="noopener noreferrer" class="pricing-button">اشترك الآن</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 3 – STUDENTS COUNTER
+       ========================================== */ -->
+  <section id="counter">
+    <div class="container">
+      <h2 class="section-title fade-in-on-scroll" style="color: white; margin-bottom: 60px;">مجتمعنا بالأرقام</h2>
+      
+      <div class="counter-grid">
+        
+        <!-- Stat 1 -->
+        <div class="stat-card fade-in-on-scroll">
+          <div class="stat-number-wrapper">
+            <span class="stat-number" data-target="500">0</span>
+            <span>+</span>
+          </div>
+          <div class="stat-label">طالب مسجّل</div>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="stat-card fade-in-on-scroll delay-100">
+          <div class="stat-number-wrapper">
+            <span class="stat-number" data-target="1200">0</span>
+            <span>+</span>
+          </div>
+          <div class="stat-label">ساعة تدريب</div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="stat-card fade-in-on-scroll delay-200">
+          <div class="stat-number-wrapper">
+            <span class="stat-number" data-target="98">0</span>
+            <span>%</span>
+          </div>
+          <div class="stat-label">نسبة الرضا</div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="stat-card fade-in-on-scroll delay-300">
+          <div class="stat-number-wrapper">
+            <span class="stat-number" data-target="3">0</span>
+          </div>
+          <div class="stat-label">مستويات متاحة</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 4 – FEEDBACK / TESTIMONIALS
+       ========================================== */ -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title fade-in-on-scroll">ماذا قال طلابنا؟</h2>
+
+      <div class="testimonials-slider-wrapper fade-in-on-scroll">
+        <div class="testimonials-track" id="testimonialsTrack">
+          
+          <!-- Testimonial 1 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="stars-container">
+                <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+              </div>
+              <p class="feedback-text">
+                "جلسات المحادثة مع يوسف غيرت طريقتي في التحدث تماماً! أصبحت أكثر ثقة وتخلصت من الخوف من الوقوع في الأخطاء العفوية."
+              </p>
+              <div class="student-profile">
+                <div class="avatar-placeholder">ل.م</div>
+                <div style="text-align: center;">
+                  <div class="student-name">ليث المومني</div>
+                  <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-top: 4px;">الأردن 🇯🇴</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="stars-container">
+                <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+              </div>
+              <p class="feedback-text">
+                "المدرب يوسف صبور جداً وأسلوبه تفاعلي وممتع للغاية. الحصص ليست قواعد جافة بل تدريب وتطبيق حقيقي على مواضيع من واقع الحياة اليومية."
+              </p>
+              <div class="student-profile">
+                <div class="avatar-placeholder avatar-colors-2">ر.خ</div>
+                <div style="text-align: center;">
+                  <div class="student-name">رانيا الخلايلة</div>
+                  <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-top: 4px;">الأردن 🇯🇴</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="stars-container">
+                <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+              </div>
+              <p class="feedback-text">
+                "أفضل استثمار قمت به لتطوير لغتي الإنجليزية. المتابعة المستمرة بعد كل جلسة والتركيز على مخارج الحروف ساعدني كثيراً في عملي."
+              </p>
+              <div class="student-profile">
+                <div class="avatar-placeholder avatar-colors-3">خ.ح</div>
+                <div style="text-align: center;">
+                  <div class="student-name">خالد الحربي</div>
+                  <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-top: 4px;">السعودية 🇸🇦</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="stars-container">
+                <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+              </div>
+              <p class="feedback-text">
+                "أنصح الجميع بالاشتراك بدون تردد! بعد شهر واحد فقط من الجلسات المكثفة لاحظت فرقاً شاسعاً في طلاقتي وقدرتي على التعبير بوضوح تام."
+              </p>
+              <div class="student-profile">
+                <div class="avatar-placeholder avatar-colors-4">م.ش</div>
+                <div style="text-align: center;">
+                  <div class="student-name">مصطفى شاهين</div>
+                  <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-top: 4px;">فلسطين 🇵🇸</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Dot Indicators -->
+        <div class="slider-dots" id="sliderDots">
+          <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+          <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+          <button class="dot" data-slide="3" aria-label="Slide 4"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== */ -->
+  <footer class="footer">
+    <div class="footer-container">
+      
+      <div class="footer-logo">
+        <img src="logo.png" alt="SpeakMa3Yousef Logo" class="logo-img" style="width: 55px; height: 55px; margin-bottom: 8px;">
+        <span class="footer-logo-text">SpeakMa3Yousef</span>
+        <span class="footer-subtitle">English Conversation Coach | مدرب محادثة اللغة الإنجليزية</span>
+      </div>
+
+      <!-- Social Media Icons (SVGs for fast rendering & crisp design) -->
+      <div class="social-links">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/962793093010" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.704 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://instagram.com/speak_m3_yousef" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <!-- Email / Contact -->
+        <a href="mailto:speak.m3.yousef@gmail.com" class="social-icon" aria-label="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="copyright">
+        <p style="margin: 0 0 8px 0;">&copy; 2026 SpeakMa3Yousef. جميع الحقوق محفوظة.</p>
+        <p style="margin: 0; font-size: 0.85rem; opacity: 0.85;">Crafted with ❤️ by Fareed Hamdan &copy;</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ==========================================
+       VANILLA JAVASCRIPT
+       ========================================== */ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // ==========================================
+      // 1. MOBILE NAVIGATION MENU LOGIC
+      // ==========================================
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const menuOverlay = document.getElementById('menuOverlay');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function toggleMenu() {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+        menuOverlay.classList.toggle('active');
+        
+        // Prevent body scrolling when mobile menu is open
+        if (navMenu.classList.contains('active')) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+      }
+
+      hamburger.addEventListener('click', toggleMenu);
+      menuOverlay.addEventListener('click', toggleMenu);
+
+      // Close menu when a link is clicked
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (navMenu.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      });
+
+      // ==========================================
+      // 2. SCROLL HEADER & BACK TO TOP VISIBILITY
+      // ==========================================
+      const header = document.getElementById('header');
+      const backToTopBtn = document.getElementById('backToTop');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        if (window.scrollY > 400) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // ==========================================
+      // 3. SCROLL REVEAL ANIMATIONS (Intersection Observer)
+      // ==========================================
+      const revealElements = document.querySelectorAll('.fade-in-on-scroll');
+      
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Stop observing once visible to prevent animation re-triggering
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px' // triggers slightly before entering screen fully
+      });
+
+      revealElements.forEach(elem => {
+        revealObserver.observe(elem);
+      });
+
+      // ==========================================
+      // 4. ANIMATED COUNTER LOGIC (Intersection Observer)
+      // ==========================================
+      const counterSection = document.getElementById('counter');
+      const counterElements = document.querySelectorAll('.stat-number');
+      let countersStarted = false;
+
+      function startCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+
+        counterElements.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-target'), 10);
+          const duration = 2000; // 2 seconds animation
+          const stepTime = Math.max(Math.floor(duration / target), 15);
+          let current = 0;
+
+          // For larger numbers, increment in bigger chunks to finish on time
+          const increment = Math.ceil(target / (duration / stepTime));
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              counter.textContent = target;
+              clearInterval(timer);
+            } else {
+              counter.textContent = current;
+            }
+          }, stepTime);
+        });
+      }
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            startCounters();
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.3
+      });
+
+      if (counterSection) {
+        counterObserver.observe(counterSection);
+      }
+
+      // ==========================================
+      // 5. TESTIMONIALS SLIDER / CAROUSEL LOGIC
+      // ==========================================
+      const track = document.getElementById('testimonialsTrack');
+      const slides = document.querySelectorAll('.testimonial-slide');
+      const dots = document.querySelectorAll('.dot');
+      let currentIndex = 0;
+      let slideInterval;
+
+      function updateSlider(index) {
+        // Handle boundaries
+        if (index >= slides.length) index = 0;
+        if (index < 0) index = slides.length - 1;
+        
+        currentIndex = index;
+
+        // In RTL document structure, sliding behaves differently if we use percentages directly.
+        // Moving track.style.transform = `translateX(${currentIndex * 100}%)` translates the track
+        // to the right (positive direction) because index 0 is on the right, index 1 to its left, etc.
+        // Let's check direction dynamically, but since we forced dir="rtl" on html/body,
+        // moving left requires positive translateX (in RTL context). Let's use standard direction:
+        const directionMultiplier = document.documentElement.dir === 'rtl' ? 1 : -1;
+        track.style.transform = `translateX(${currentIndex * 100 * directionMultiplier}%)`;
+
+        // Update Dots
+        dots.forEach((dot, idx) => {
+          if (idx === currentIndex) {
+            dot.classList.add('active');
+          } else {
+            dot.classList.remove('active');
+          }
+        });
+      }
+
+      function startAutoSlide() {
+        slideInterval = setInterval(() => {
+          updateSlider(currentIndex + 1);
+        }, 3000);
+      }
+
+      function resetAutoSlide() {
+        clearInterval(slideInterval);
+        startAutoSlide();
+      }
+
+      // Dot navigation events
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          updateSlider(idx);
+          resetAutoSlide();
+        });
+      });
+
+      // Swipe / Drag support for touch devices
+      let startX = 0;
+      let endX = 0;
+
+      track.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        clearInterval(slideInterval); // pause auto slide during interaction
+      }, { passive: true });
+
+      track.addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        const threshold = 50; // minimum distance to trigger slide
+
+        // Check direction and swipe distance
+        // RTL logic: Swiping left (diff > 0) means next slide, swiping right (diff < 0) means prev slide.
+        if (Math.abs(diff) > threshold) {
+          if (diff > 0) {
+            updateSlider(currentIndex + 1);
+          } else {
+            updateSlider(currentIndex - 1);
+          }
+        }
+        resetAutoSlide();
+      }, { passive: true });
+
+      // Start the slider auto-scroll
+      startAutoSlide();
+
+      // Platform card CTA interaction placeholder
+      const openRegisterBtn = document.getElementById('openRegister');
+      if (openRegisterBtn) {
+        openRegisterBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          // Direct users to contact or smooth feedback form
+          alert('سيتم توجيهك الآن إلى نموذج تسجيل البيانات وتحديد المستوى. أهلاً بك في مجتمعنا!');
+          window.open('https://forms.gle/placeholder-link', '_blank');
+        });
+      }
+
+      // ==========================================
+      // 6. BOOK GALLERY INTERACTIVITY
+      // ==========================================
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+      const mainCoverImg = document.getElementById('bookCoverImg');
+      const coverPlaceholder = document.getElementById('bookCoverPlaceholder');
+      const mainBook = document.getElementById('mainBookCover');
+
+      thumbs.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          thumbs.forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+
+          const imageSrc = thumb.getAttribute('data-image');
+          const type = thumb.getAttribute('data-type');
+
+          if (imageSrc && imageSrc !== "") {
+            mainCoverImg.src = imageSrc;
+            mainCoverImg.style.display = 'block';
+            coverPlaceholder.style.display = 'none';
+            mainBook.style.background = 'none';
+          } else {
+            mainCoverImg.style.display = 'none';
+            coverPlaceholder.style.display = 'flex';
+            
+            if (type === 'cover') {
+              mainBook.style.background = 'linear-gradient(135deg, #092215, #15522e)';
+              coverPlaceholder.innerHTML = `
+                <div class="cover-badge">English Book</div>
+                <h3 class="cover-title">كنز المحادثة</h3>
+                <p class="cover-subtitle">دليل ممارسة الحوار والطلاقة</p>
+                <div style="font-size: 0.75rem; opacity: 0.8; font-weight: 600;">SpeakMa3Yousef</div>
+                <div class="cover-logo">🗣️</div>
+              `;
+            } else if (type === 'inside1') {
+              mainBook.style.background = 'linear-gradient(135deg, #2c7247, #5cb860)';
+              coverPlaceholder.innerHTML = `
+                <div class="cover-badge">Inside Page</div>
+                <h3 class="cover-title" style="font-size: 1.2rem;">الفهرس والمواضيع</h3>
+                <p class="cover-subtitle" style="font-size: 0.75rem;">نظرة على أهم الأقسام</p>
+                <div style="text-align: right; font-size: 0.7rem; width: 100%; padding: 0 10px; margin-top: 15px; display: flex; flex-direction: column; gap: 4px;">
+                  <p>📖 الفصل الأول: محادثات التعارف</p>
+                  <p>✈️ الفصل الثاني: في المطار والسفر</p>
+                  <p>💼 الفصل الثالث: مقابلات العمل</p>
+                </div>
+                <div class="cover-logo">📋</div>
+              `;
+            } else if (type === 'inside2') {
+              mainBook.style.background = 'linear-gradient(135deg, #184e31, #2db360)';
+              coverPlaceholder.innerHTML = `
+                <div class="cover-badge">Sample Page</div>
+                <h3 class="cover-title" style="font-size: 1.2rem;">صفحة عينة</h3>
+                <p class="cover-subtitle" style="font-size: 0.75rem;">نموذج من المحادثات الواقعية</p>
+                <div style="text-align: right; font-size: 0.7rem; width: 100%; padding: 0 10px; margin-top: 15px; direction: ltr; display: flex; flex-direction: column; gap: 4px;">
+                  <p><strong>A:</strong> How long have you been studying English?</p>
+                  <p><strong>B:</strong> For about two years. I practice daily!</p>
+                  <p><strong>A:</strong> That's great, your accent is excellent.</p>
+                </div>
+                <div class="cover-logo">💬</div>
+              `;
+            }
+          }
+        });
+      });
+
+      // Show the real cover image immediately on page load
+      // instead of waiting for the user to click a thumbnail.
+      const initialThumb = document.querySelector('.gallery-thumb.active');
+      if (initialThumb) {
+        initialThumb.click();
+      }
+    });
+  </script>
+</body>
+</html>
