@@ -8,7 +8,7 @@ An Arabic-first, responsive landing page for an English conversation coaching se
 
 ## Live Demo
 
-[View the published website](https://fareed-hamdan.github.io/speakm3yousef/)
+[View the published website](https://fareed-hamdan.github.io/SpeakM3Yousef/)
 
 ## Highlights
 
