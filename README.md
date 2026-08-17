@@ -6,6 +6,10 @@
 
 An Arabic-first, responsive landing page for an English conversation coaching service. The website presents the coach's approach, subscription methods, course packages, community statistics, student testimonials, and the **Conversation Treasure** digital book.
 
+## Live Demo
+
+[View the published website](https://fareed-hamdan.github.io/speakm3yousef/)
+
 ## Highlights
 
 - Fully responsive RTL layout for desktop, tablet, and mobile
@@ -60,4 +64,3 @@ python -m http.server 8000
 ## Author
 
 Designed and developed by [Fareed Hamdan](https://github.com/Fareed-Hamdan).
-
